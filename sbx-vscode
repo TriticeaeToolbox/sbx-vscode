@@ -36,7 +36,8 @@ WS_DIR=${1:-$(pwd)}
 NAME=$(basename "$WS_DIR")
 NAME="${NAME,,}"
 NAME="${NAME//[^[:alnum:]]/-}"
-NAME="claude-$NAME"
+NAME=$(sed -E 's/-+/-/g; s/-$//' <<< "$NAME")
+NAME="claude-vscode-$NAME"
 
 # Get existing sandboxes
 running=$(sbx ls -q)
